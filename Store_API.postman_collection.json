@@ -1,0 +1,328 @@
+{
+  "info": {
+    "name": "Store Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Select all products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products.php",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products.php"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Select one product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products.php?id=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products.php"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create product (form-data + image)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products.php",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products.php"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Stapler",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Heavy duty stapler",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "75.50",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "40",
+                  "type": "text"
+                },
+                {
+                  "key": "supplier_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update product (JSON)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products.php?id=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products.php"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Notebook A4\",\n  \"price\": 30,\n  \"quantity\": 180,\n  \"supplier_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update product (form-data + image)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products.php",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products.php"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "_method",
+                  "value": "PUT",
+                  "type": "text"
+                },
+                {
+                  "key": "id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "name",
+                  "value": "Notebook A4",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "30",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products.php?id=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products.php"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Suppliers",
+      "item": [
+        {
+          "name": "Select all suppliers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/suppliers.php",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "suppliers.php"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Select one supplier",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/suppliers.php?id=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "suppliers.php"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create supplier",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/suppliers.php",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "suppliers.php"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Delta Wholesale\",\n  \"email\": \"contact@delta.com\",\n  \"phone\": \"0100000003\",\n  \"address\": \"Mansoura, Egypt\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update supplier",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/suppliers.php?id=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "suppliers.php"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alex Trading Co.\",\n  \"phone\": \"0111111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Delete supplier",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/suppliers.php?id=3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "suppliers.php"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "3"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/store_api"
+    }
+  ]
+}
